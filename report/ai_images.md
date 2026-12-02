@@ -7,7 +7,8 @@ Theo xác nhận của người thực hiện, ảnh được sinh đúng đoạ
 - Lần sinh đầu theo GUIDE: **25 ảnh**; ban đầu giữ 24 ảnh. Trong lúc hoàn thiện, người thực hiện bổ sung **5 ảnh G1**, đưa tổng ảnh quan sát được lên 29. Tính cả ảnh bị loại trước đó là ít nhất 30 ảnh; không có nhật ký để xác định các lần sinh thử khác.
 - Bổ sung tiếp **4 ảnh G2** rõ nét hơn. Bộ nộp cuối giữ **29 ảnh**: G1 = 9, G2 = 5, G3 = 5, G4 = 5, G5 = 5. Tổng số ảnh sinh/nhận qua các lần ít nhất 34 (gồm các ảnh đã loại), chưa tính lần thử không có nhật ký.
 - Đã xóa các bản G2 cũ `g2_00.png`–`g2_03.png` vì mất nét mạnh. Các tên `g2_01.png`–`g2_03.png` hiện là ảnh mới, không phải ảnh cũ đã loại. Một ảnh G1 của lần đầu đã bị loại trước lúc rà soát; tên `g1_00.png` hiện thuộc ảnh bổ sung mới, không phải ảnh bị loại ban đầu.
-- 5 ảnh G1 và 4 ảnh G2 bổ sung được nhận dưới dạng PNG; không có metadata model/prompt riêng. Thông tin model và prompt bên dưới được người thực hiện xác nhận cho lần chạy theo GUIDE; chưa có log riêng cho lô bổ sung.
+- **Nguồn 4 ảnh G2 bổ sung (`g2_01`, `g2_02`, `g2_03`, `g2_05`): ChatGPT**, theo xác nhận của người thực hiện. Chưa cung cấp phiên bản model tạo ảnh hoặc nguyên văn prompt đã dùng; không gán các ảnh này cho Stable Diffusion và không coi prompt gợi ý trong GUIDE là prompt thực tế của lần sinh ChatGPT.
+- 5 ảnh G1 bổ sung được nhận dưới dạng PNG, chưa có log model/prompt riêng. Thông tin Stable Diffusion và 5 prompt bên dưới chỉ được xác nhận cho lần chạy đầu theo GUIDE.
 - Model sinh ảnh ở trên khác với model hỗ trợ gán nhãn: **YOLOv7 ONNX** (`onnx-wongkinyiu-yolov7`) đã triển khai trong `cvat-day2`.
 
 ## Prompt đã dùng
