@@ -2,12 +2,12 @@
 
 ## Model, công cụ và cách sinh
 
-Theo xác nhận của người thực hiện, ảnh được sinh đúng đoạn mã trong `GUIDE.md`: dùng `StableDiffusionPipeline` của Diffusers, model `stable-diffusion-v1-5/stable-diffusion-v1-5`, `torch.float16`, chạy CUDA theo hướng dẫn Colab T4. Mỗi prompt sinh 5 ảnh kích thước 768×432 px. Đoạn mã không đặt seed; không lưu seed và phiên bản thư viện nên không đảm bảo tái tạo chính xác từng ảnh.
+Theo xác nhận của người thực hiện, ảnh được sinh đúng đoạn mã trong `GUIDE.md`: dùng `StableDiffusionPipeline` của Diffusers, model `stable-diffusion-v1-5/stable-diffusion-v1-5`, `torch.float16`, chạy CUDA theo hướng dẫn Colab T4. Lô đầu: mỗi prompt sinh 5 ảnh kích thước 768×432 px. Bốn ảnh G2 bổ sung có kích thước 1448×1086 (g2_01, g2_02), 1408×768 (g2_03), 1672×941 (g2_05). Đoạn mã không đặt seed; không lưu seed và phiên bản thư viện nên không đảm bảo tái tạo chính xác từng ảnh.
 
 - Lần sinh đầu theo GUIDE: **25 ảnh**; ban đầu giữ 24 ảnh. Trong lúc hoàn thiện, người thực hiện bổ sung **5 ảnh G1**, đưa tổng ảnh quan sát được lên 29. Tính cả ảnh bị loại trước đó là ít nhất 30 ảnh; không có nhật ký để xác định các lần sinh thử khác.
-- Bộ nộp cuối giữ **25 ảnh**: G1 = 9, G2 = 1, G3 = 5, G4 = 5, G5 = 5.
-- Đã xóa `g2_00.png`–`g2_03.png` theo yêu cầu vì mất nét mạnh, không có đối tượng đủ rõ. Một ảnh G1 của lần đầu đã bị loại trước lúc rà soát; tên `g1_00.png` hiện thuộc ảnh bổ sung mới, không phải ảnh bị loại ban đầu.
-- 5 ảnh bổ sung được nhận dưới dạng PNG; không có metadata model/prompt riêng. Thông tin model và prompt bên dưới được người thực hiện xác nhận cho lần chạy theo GUIDE; chưa có log riêng cho lô bổ sung.
+- Bổ sung tiếp **4 ảnh G2** rõ nét hơn. Bộ nộp cuối giữ **29 ảnh**: G1 = 9, G2 = 5, G3 = 5, G4 = 5, G5 = 5. Tổng số ảnh sinh/nhận qua các lần ít nhất 34 (gồm các ảnh đã loại), chưa tính lần thử không có nhật ký.
+- Đã xóa các bản G2 cũ `g2_00.png`–`g2_03.png` vì mất nét mạnh. Các tên `g2_01.png`–`g2_03.png` hiện là ảnh mới, không phải ảnh cũ đã loại. Một ảnh G1 của lần đầu đã bị loại trước lúc rà soát; tên `g1_00.png` hiện thuộc ảnh bổ sung mới, không phải ảnh bị loại ban đầu.
+- 5 ảnh G1 và 4 ảnh G2 bổ sung được nhận dưới dạng PNG; không có metadata model/prompt riêng. Thông tin model và prompt bên dưới được người thực hiện xác nhận cho lần chạy theo GUIDE; chưa có log riêng cho lô bổ sung.
 - Model sinh ảnh ở trên khác với model hỗ trợ gán nhãn: **YOLOv7 ONNX** (`onnx-wongkinyiu-yolov7`) đã triển khai trong `cvat-day2`.
 
 ## Prompt đã dùng
@@ -15,7 +15,7 @@ Theo xác nhận của người thực hiện, ảnh được sinh đúng đoạ
 | Nhóm | Prompt lần đầu | Sinh lần đầu / giữ cuối |
 |---|---|---|
 | G1 | `dashcam photo, Vietnamese residential street, child stepping out from behind a parked bus` | 5 (+5 bổ sung) / 9 |
-| G2 | `dashcam photo, Hanoi street at night, heavy rain, pedestrian crossing, wet road reflections` | 5 / 1 |
+| G2 | `dashcam photo, Hanoi street at night, heavy rain, pedestrian crossing, wet road reflections` | 5 (+4 bổ sung) / 5 |
 | G3 | `dashcam photo, narrow Vietnamese alley, parked cars, people walking, daytime` | 5 / 5 |
 | G4 | `dashcam photo, Vietnamese road in dense fog, bus and cars ahead, person on roadside` | 5 / 5 |
 | G5 | `dashcam photo, crowded Vietnamese city street at rush hour, buses, cars, pedestrians` | 5 / 5 |
@@ -37,7 +37,11 @@ Nhãn lưu ở `ai_images/boxes.xml`, định dạng CVAT for images 1.1, task `
 | g1_07.png | 1 | 1 | 1 |
 | g1_08.png | 1 | 0 | 2 |
 | g1_09.png | 1 | 0 | 1 |
+| g2_01.png | 12 | 2 | 1 |
+| g2_02.png | 8 | 3 | 0 |
+| g2_03.png | 17 | 6 | 0 |
 | g2_04.png | 0 | 2 | 0 |
+| g2_05.png | 11 | 4 | 0 |
 | g3_00.png | 1 | 6 | 0 |
 | g3_01.png | 3 | 6 | 0 |
 | g3_02.png | 5 | 1 | 0 |
@@ -54,17 +58,17 @@ Nhãn lưu ở `ai_images/boxes.xml`, định dạng CVAT for images 1.1, task `
 | g5_03.png | 9 | 29 | 2 |
 | g5_04.png | 7 | 24 | 1 |
 
-Tổng: **235 box** gồm **72 person, 143 car, 20 bus**; **122 box có occluded=1**. Hai ảnh đường trống `g4_01.png`, `g4_04.png` không có box nhưng vẫn được khai báo trong XML.
+Tổng: **299 box** gồm **120 person, 158 car, 21 bus**; **162 box có occluded=1**. Hai ảnh đường trống `g4_01.png`, `g4_04.png` không có box nhưng vẫn được khai báo trong XML.
 
 ## Lỗi thường gặp và mức độ đáp ứng kịch bản
 
 - **G1:** bổ sung năm ảnh trẻ và xe buýt rõ hơn (g1_00, g1_05, g1_07–g1_09); có trẻ/người gần xe buýt nhưng đa số đứng rõ giữa đường, chưa thể hiện tốt tình huống trẻ bất ngờ ló ra từ phía khuất. Biển số, chữ trên xe và chi tiết thân xe bị méo; `g1_04` có phương tiện bên trái biến dạng.
-- **G2:** mưa, ánh đèn và phản chiếu nổi bật, nhưng mất nét/bokeh quá mạnh; không có người băng qua đủ rõ. Đã loại bốn ảnh không có đối tượng đủ chắc chắn để gán. Nhóm còn một ảnh, chưa đạt số lượng tối thiểu và yêu cầu người băng qua đường; nên sinh thay bằng prompt yêu cầu nét chủ thể, tốc độ màn trập cao và người toàn thân rõ ràng.
+- **G2:** đã thay bốn ảnh mất nét bằng bốn ảnh mới; mưa, phản chiếu và người/xe rõ hơn. `g2_03`, `g2_05` thể hiện người băng qua đường; `g2_01`, `g2_02` chủ yếu là người lái xe và người bên đường. `g2_04` còn nhòe nhưng hai xe nhận diện được. Chữ/biển hiệu và thông tin kiểu dashcam cần kiểm tra tính nhất quán; các con số trên ảnh không được dùng làm bằng chứng về nơi hoặc thời điểm chụp.
 - **G3:** ngõ, dây điện, nhà phố và xe đỗ đa dạng; một số người/xe hai bánh dính nhau, hình học tay chân và bánh xe chưa tự nhiên. Người đi bộ chưa nhiều như prompt.
 - **G4:** thể hiện sương mù tốt, nhưng `g4_01`, `g4_04` chỉ có đường trống; cả nhóm thiếu người bên đường rõ ràng. Nên sinh thêm cảnh có người/xe ở cự ly gần để vẫn gán nhãn được.
 - **G5:** mật độ giao thông cao nhưng nhiều xe/người bị lặp, dính hình, che khuất hoặc nhỏ dưới ngưỡng; góc nhìn thường cao hơn dashcam. Không coi mọi chấm nhỏ trong đám đông là một đối tượng có thể gán chính xác.
 
-Bộ hiện tại có 25 ảnh và đủ 5 mã nhóm, nhưng **G2 chỉ còn 1 ảnh, thiếu 3 ảnh để đạt tối thiểu 4 ảnh/nhóm**, đồng thời chưa đạt đầy đủ nội dung kịch bản. Cần bổ sung ít nhất 3 ảnh G2 rõ nét có người băng qua đường rồi cập nhật XML; bộ lúc đó sẽ có 28 ảnh, vẫn trong giới hạn 20–30 ảnh. Chưa sinh thêm ảnh trong bước gán nhãn này.
+Bộ hiện tại có **29 ảnh, đủ 5 nhóm và mỗi nhóm ít nhất 5 ảnh**, đạt yêu cầu số lượng 20–30 ảnh. G2 đã bổ sung người băng qua rõ ràng. Nội dung vẫn có hạn chế ở G1 (mức che khuất), G4 (đường trống, thiếu người bên đường) và G5 (góc nhìn cao hơn dashcam).
 
 ## So sánh với CARLA
 
